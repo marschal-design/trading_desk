@@ -480,10 +480,28 @@ def _git(dest: Path, *args: str) -> None:
         )
 
 
+def _identity(dest: Path) -> list[str]:
+    """Fallback identity for `git commit` when the machine has none configured.
+
+    A fresh CI runner (and a user who never set `user.email`) has no global identity, so
+    the very first commit fails with "Author identity unknown". Use theirs when it exists.
+    """
+    configured = subprocess.run(  # noqa: S603 — fixed argv, no shell
+        ["git", "-C", str(dest), "config", "user.email"], capture_output=True, check=False
+    )
+    if configured.stdout.strip():
+        return []
+    return ["-c", "user.name=Desk snapshot", "-c", "user.email=snapshot@localhost"]
+
+
+def _commit(dest: Path, message: str) -> None:
+    _git(dest, *_identity(dest), "commit", "-m", message)
+
+
 def init_repository(dest: Path, message: str) -> None:
     _git(dest, "init", "-b", "main")
     _git(dest, "add", "-A")
-    _git(dest, "commit", "-m", message)
+    _commit(dest, message)
 
 
 def commit_snapshot(dest: Path, message: str) -> bool:
@@ -500,7 +518,7 @@ def commit_snapshot(dest: Path, message: str) -> bool:
     )
     if staged.returncode == 0:
         return False
-    _git(dest, "commit", "-m", message)
+    _commit(dest, message)
     return True
 
 
