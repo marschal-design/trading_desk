@@ -35,7 +35,7 @@
     "@types/ws": "^8.5.12",
     "@vitejs/plugin-react": "^4.3.1",
     "electron": "^31.3.0",
-    "electron-builder": "^24.13.3",
+    "electron-builder": "^26.18.0",
     "jsdom": "^24.1.1",
     "typescript": "^5.5.4",
     "vite": "^5.4.0",
