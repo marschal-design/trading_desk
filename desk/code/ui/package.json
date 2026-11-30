@@ -37,7 +37,7 @@
     "electron": "^31.3.0",
     "electron-builder": "^24.13.3",
     "jsdom": "^24.1.1",
-    "typescript": "^5.5.4",
+    "typescript": "^7.0.2",
     "vite": "^5.4.0",
     "vitest": "^2.0.5"
   },
