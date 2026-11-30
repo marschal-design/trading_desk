@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-electron/
+.vite/
+*.log
+.env
+.env.local
+playwright-report/
+test-results/

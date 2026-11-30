@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+
+  "_comment": "EXAMPLE deployment manifest. Copy this file to manifest.json and edit it: the reconciler (modules/deployment/reconcile.py) diffs it against platform.db + disk, and `scripts/acceptance_run.py --live` boots the brain and the execution processes to match it. No secrets belong here: broker logins live in credentials.db (DPAPI). `risk_per_trade_pct` is sized by the platform's RiskGovernor off a fixed 100k base, not off live equity.",
+
+  "templates": {
+    "v2-btc-simpel": "desk/strategies/v2-btc-simpel"
+  },
+
+  "accounts": [
+    {"account_id": "paper_1", "broker": "paper", "account_type": "paper", "daily_dd_budget_pct": 5.0, "initial_balance_usd": 100000},
+    {"account_id": "my_demo", "broker": "ic_markets", "account_type": "demo", "daily_dd_budget_pct": 5.0, "initial_balance_usd": 100000}
+  ],
+
+  "instances": [
+    {"strategy_id": "v2-btc-simpel", "account_id": "paper_1", "run_tag": "v10", "overrides": {"risk_per_trade_pct": 0.25}},
+    {"strategy_id": "v2-btc-simpel", "account_id": "my_demo", "run_tag": "v11", "overrides": {"entry_fib": 0.60, "risk_per_trade_pct": 0.25}}
+  ]
+}

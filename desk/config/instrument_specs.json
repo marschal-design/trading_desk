@@ -1,0 +1,40 @@
+{
+  "ic_markets": {
+    "BTCUSD": {
+      "contract_size": 1.0,
+      "digits": 2,
+      "tick_size": 0.01,
+      "tick_value": 0.01,
+      "volume_max": 10.0,
+      "volume_min": 0.01,
+      "volume_step": 0.01
+    },
+    "ETHUSD": {
+      "contract_size": 1.0,
+      "digits": 2,
+      "tick_size": 0.01,
+      "tick_value": 0.01,
+      "volume_max": 10.0,
+      "volume_min": 0.01,
+      "volume_step": 0.01
+    },
+    "SOLUSD": {
+      "contract_size": 1.0,
+      "digits": 4,
+      "tick_size": 0.0001,
+      "tick_value": 9.999999999999999e-05,
+      "volume_max": 100.0,
+      "volume_min": 1.0,
+      "volume_step": 0.01
+    },
+    "XRPUSD": {
+      "contract_size": 1.0,
+      "digits": 4,
+      "tick_size": 0.0001,
+      "tick_value": 9.999999999999999e-05,
+      "volume_max": 1000.0,
+      "volume_min": 100.0,
+      "volume_step": 0.01
+    }
+  }
+}

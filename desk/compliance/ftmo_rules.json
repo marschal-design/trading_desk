@@ -1,0 +1,16 @@
+{
+  "name": "ftmo-strict",
+  "description": "FTMO-strict compliance profile. Applied by default to ALL accounts (demo + live, FTMO + IC Markets + Pepperstone) per Phase 4 kickoff decision 2026-05-11. Train discipline on demo so live = same gates.",
+  "max_daily_dd_pct": 5.0,
+  "max_total_dd_pct": 10.0,
+  "safety_margin_daily_dd_pct": 4.5,
+  "safety_margin_total_dd_pct": 9.5,
+  "total_dd_anchor": "initial_balance",
+  "max_open_risk_pct": 4.0,
+  "weekend_close_required": true,
+  "weekend_close_weekdays": [5, 6],
+  "news_restriction_minutes_before": 70,
+  "news_restriction_minutes_after": 30,
+  "min_trading_days_per_phase": 4,
+  "min_account_balance_usd": 100.0
+}

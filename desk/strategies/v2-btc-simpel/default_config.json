@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+
+  "bucket_a_locked": {
+    "_comment": "Structural mechanism constants — literal port of the research implementation. NEVER user-tunable; mutation requires new template version + re-validation. See docs/BACKTEST_RESULTS.md.",
+
+    "swing_length": 7,
+    "rr_target": 2.0,
+    "bos_followthrough_min": 0.15,
+    "sl_buffer_pct": 0.001,
+    "zone_width": 0.10,
+    "max_armed_bars": 24,
+    "min_bars_between_signals": 8,
+    "ob_search_lookback": 60,
+    "vol_cluster_lookback": 30,
+    "max_bars_in_trade": 96,
+    "entry_bps": 0.00045,
+    "skip_hours_utc": [21, 22, 23, 0, 1, 2, 3, 4, 5, 6, 7],
+
+    "day_atr_period": 14,
+    "day_chop_range_mult": 0.7,
+    "day_chop_body_ratio": 0.3,
+    "day_directional_body_ratio": 0.6,
+
+    "htf_swing_length": 5
+  },
+
+  "bucket_b_overrideable": {
+    "_comment": "Variant knobs — THIS is what distinguishes V10/V11/V12/V13/V15/VHTF instances (Model B). default_config = V10 (PRIMARY anchor). Override per instance via instance_overrides.",
+
+    "entry_fib": 0.71,
+    "ob_mode": "with_ob",
+    "atr_pct_min": 0.0,
+    "fib0_confirm_candles": 4,
+    "day_filter": "regime_assisted",
+    "htf": false,
+    "wider_sl_pct": 0.0,
+    "partial_at_rr": 0.0,
+    "partial_fraction": 0.5,
+    "move_sl_to_be": false,
+    "long_only": false,
+
+    "risk_per_trade_pct": 1.0,
+    "max_concurrent_positions": 1,
+
+    "_lots_comment": "TEMP fixed-lot sizing (default 1.0 = legacy behavior). The platform's intended sizing is risk_per_trade_pct via _shared/risk_calculator (as the V17 template does); this template still sends fixed lots. Override per instance for testing (e.g. 0.1).",
+    "lots": 1.0
+  },
+
+  "claude_consults": {
+    "_comment": "V2 BTC Simpel is mechanical — no Claude. Future claude-augmented variant = NEW sibling template.",
+    "pre_trade": {"enabled": false},
+    "active_trade": {"enabled": false}
+  }
+}

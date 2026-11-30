@@ -1,0 +1,149 @@
+/* Design tokens — one source of truth for colour, type, space, elevation.
+ *
+ * Every value is a CSS variable on <html>, so a theme switch is one attribute
+ * (`data-theme="light"`) and no component knows which theme it is in.
+ * Components consume tokens only; a raw hex value in a component file is a bug.
+ *
+ * Palette rule: the *semantic* layer (--ok/--warn/--danger/--info) is what
+ * components use. Red is reserved for "you must act now" (crisis, destructive
+ * confirm), amber for "degraded but working", blue for "this is interactive".
+ */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces: base < surface < raised < overlay */
+  --bg-base: #0b0e14;
+  --bg-surface: #11151d;
+  --bg-raised: #171c26;
+  --bg-overlay: #1d2431;
+  --bg-hover: #1b222d;
+  --bg-active: #222a38;
+  --bg-inset: #0d1117;
+
+  /* Lines */
+  --border-subtle: #1e2531;
+  --border: #2a3441;
+  --border-strong: #3b4756;
+
+  /* Text */
+  --text-primary: #e6edf3;
+  --text-secondary: #9fb0c3;
+  --text-muted: #6f7d8f;
+  --text-inverse: #0b0e14;
+
+  /* Interactive */
+  --accent: #4c8dff;
+  --accent-hover: #6ba1ff;
+  --accent-soft: rgba(76, 141, 255, 0.14);
+  --accent-border: rgba(76, 141, 255, 0.42);
+
+  /* Semantic */
+  --ok: #3fb950;
+  --ok-soft: rgba(63, 185, 80, 0.14);
+  --ok-border: rgba(63, 185, 80, 0.4);
+  --warn: #d6a429;
+  --warn-soft: rgba(214, 164, 41, 0.14);
+  --warn-border: rgba(214, 164, 41, 0.42);
+  --danger: #f85149;
+  --danger-soft: rgba(248, 81, 73, 0.14);
+  --danger-border: rgba(248, 81, 73, 0.42);
+  --info: #58a6ff;
+  --info-soft: rgba(88, 166, 255, 0.12);
+
+  --focus-ring: #6ba1ff;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-base: #f6f8fa;
+  --bg-surface: #ffffff;
+  --bg-raised: #ffffff;
+  --bg-overlay: #ffffff;
+  --bg-hover: #f1f4f8;
+  --bg-active: #e8edf3;
+  --bg-inset: #f1f4f8;
+
+  --border-subtle: #eaeef4;
+  --border: #dfe5ed;
+  --border-strong: #c6cfdb;
+
+  --text-primary: #131a24;
+  --text-secondary: #4e5a69;
+  --text-muted: #7a8798;
+  --text-inverse: #ffffff;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.09);
+  --accent-border: rgba(37, 99, 235, 0.4);
+
+  --ok: #15803d;
+  --ok-soft: rgba(21, 128, 61, 0.1);
+  --ok-border: rgba(21, 128, 61, 0.35);
+  --warn: #a16207;
+  --warn-soft: rgba(161, 98, 7, 0.1);
+  --warn-border: rgba(161, 98, 7, 0.35);
+  --danger: #c02d3f;
+  --danger-soft: rgba(192, 45, 63, 0.09);
+  --danger-border: rgba(192, 45, 63, 0.32);
+  --info: #2563eb;
+  --info-soft: rgba(37, 99, 235, 0.08);
+
+  --focus-ring: #2563eb;
+
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-2: 0 12px 32px rgba(16, 24, 40, 0.14);
+}
+
+:root {
+  /* Type: 14px body, tabular numerals for anything that is a number. */
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13.5px;
+  --text-md: 15px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 27px;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --tracking-caps: 0.06em;
+
+  /* Space: 4px grid. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  --sidebar-w: 232px;
+  --content-max: 1180px;
+  --topbar-h: 56px;
+
+  --dur-fast: 110ms;
+  --dur: 180ms;
+  --ease: cubic-bezier(0.2, 0, 0.2, 1);
+
+  --z-sticky: 20;
+  --z-toast: 40;
+  --z-dialog: 50;
+  --z-tooltip: 60;
+}

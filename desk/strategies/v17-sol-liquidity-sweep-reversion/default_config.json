@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+
+  "bucket_a_locked": {
+    "_comment": "V17 ship config — research-validated, NEVER user-tunable. Mutation requires new template version (v17 → v17.1) with re-validation against 5y data. See docs/BACKTEST_RESULTS.md.",
+
+    "htf_bias_mode": "allow_flat",
+    "loss_cap_r": -1.5,
+    "skip_hours_utc": [6, 12, 23],
+
+    "swing_n_1h": 2,
+    "swing_n_5m": 2,
+    "atr_period": 14,
+    "htf_bias_ema_period": 50,
+    "htf_bias_slope_lookback": 4,
+
+    "sweep_lookback_bars_1h": 30,
+    "sweep_min_atr_frac": 0.3,
+    "sweep_close_back_window": 2,
+
+    "fvg_ob_overlap_frac": 0.5,
+    "fvg_min_height_atr_frac": 0.5,
+    "fvg_window_after_sweep": 8,
+
+    "bs_window_after_fvg_5m": 144,
+    "bs_displacement_min_atr_5m": 1.0,
+    "sl_buffer_atr_5m": 0.2,
+
+    "ap1_min_body_beyond_frac": 0.5,
+    "ap2_max_range_vs_atr": 2.0,
+    "ap3_chop_std_ratio": 0.5,
+    "ap3_break_vs_chop": 1.5,
+
+    "min_tp1_rr": 1.0,
+    "cooldown_bars_5m": 24,
+    "target_lookback_1h": 20,
+    "target_lookback_4h": 50,
+    "partial_fraction_tp1": 0.5,
+    "fallback_tp2_rr": 2.5
+  },
+
+  "bucket_b_overrideable": {
+    "_comment": "Per-instance tunable via UI / instance_overrides table. Touch with intent — these are not research-locked but do influence risk envelope.",
+
+    "risk_per_trade_pct": 1.0,
+    "max_concurrent_positions": 1
+  },
+
+  "claude_consults": {
+    "_comment": "V17 is mechanical — explicitly disabled. Future v17-sol-claude variant = NEW sibling template, not mutation of this one.",
+
+    "pre_trade": {"enabled": false},
+    "active_trade": {"enabled": false}
+  }
+}

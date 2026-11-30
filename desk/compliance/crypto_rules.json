@@ -1,0 +1,16 @@
+{
+  "name": "crypto-24-7",
+  "description": "24/7 crypto compliance profile (IC Markets / Binance-fed crypto CFDs). Same DD + news safety as ftmo-strict, but NO weekend-close: crypto trades Saturday/Sunday, so weekend-closing would silently drop ~29% of a 24/7 strategy's entries. Use this for crypto accounts; keep ftmo-strict (weekend_close_required=true) for forex/indices. Per-broker profile selection lets us later compare a strat's PnL/% WITH vs WITHOUT weekends and decide which broker each strategy belongs on for live. FTMO is the focus broker but not the only one.",
+  "max_daily_dd_pct": 5.0,
+  "max_total_dd_pct": 10.0,
+  "safety_margin_daily_dd_pct": 4.5,
+  "safety_margin_total_dd_pct": 9.5,
+  "total_dd_anchor": "initial_balance",
+  "max_open_risk_pct": 4.0,
+  "weekend_close_required": false,
+  "weekend_close_weekdays": [5, 6],
+  "news_restriction_minutes_before": 70,
+  "news_restriction_minutes_after": 30,
+  "min_trading_days_per_phase": 4,
+  "min_account_balance_usd": 100.0
+}
