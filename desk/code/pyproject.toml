@@ -26,7 +26,7 @@ dependencies = [
   "alembic>=1.13,<2.0",
 
   # Async + IPC
-  "websockets>=12.0,<14.0",
+  "websockets>=12.0,<18.0",
   "aiohttp>=3.9,<4.0",
   "httpx>=0.27,<1.0",
 
