@@ -316,3 +316,82 @@ class TestVerifySnapshot:
 
         assert not (dest / "desk/strategies/my-private").exists()
         assert (dest / "desk/strategies/v2-btc-simpel/config.yaml").is_file()
+
+
+class TestReleases:
+    """Publishing again is a commit on top of the snapshot, never a rewrite."""
+
+    def _published(self, tmp_path: Path) -> tuple[Path, Path]:
+        from scripts.export_public import init_repository
+
+        repo = _make_repo(tmp_path)
+        dest = tmp_path / "snap"
+        build_snapshot(repo, dest)
+        init_repository(dest, "first")
+        return repo, dest
+
+    def _commits(self, dest: Path) -> int:
+        out = subprocess.run(
+            ["git", "-C", str(dest), "rev-list", "--count", "HEAD"],
+            capture_output=True,
+            check=True,
+        )
+        return int(out.stdout.decode().strip())
+
+    def test_a_release_adds_a_commit_and_keeps_the_remote(self, tmp_path: Path) -> None:
+        from scripts.export_public import commit_snapshot
+
+        repo, dest = self._published(tmp_path)
+        subprocess.run(
+            ["git", "-C", str(dest), "remote", "add", "origin", "https://example.invalid/x.git"],
+            check=True,
+            capture_output=True,
+        )
+        _write(repo / "CHANGELOG.md", "# changed\n")
+
+        build_snapshot(repo, dest, keep_git=True)
+        assert commit_snapshot(dest, "second") is True
+
+        assert self._commits(dest) == 2
+        remotes = subprocess.run(
+            ["git", "-C", str(dest), "remote"], capture_output=True, check=True
+        )
+        assert "origin" in remotes.stdout.decode()
+        assert (dest / "CHANGELOG.md").read_text(encoding="utf-8") == "# changed\n"
+
+    def test_a_release_drops_files_that_left_the_source(self, tmp_path: Path) -> None:
+        from scripts.export_public import commit_snapshot
+
+        repo, dest = self._published(tmp_path)
+        assert (dest / "desk/compliance/ftmo_rules.json").is_file()
+        (repo / "desk/compliance/ftmo_rules.json").unlink()
+
+        build_snapshot(repo, dest, keep_git=True)
+        commit_snapshot(dest, "remove")
+
+        assert not (dest / "desk/compliance").exists()
+
+    def test_a_nested_git_directory_still_fails(self, tmp_path: Path) -> None:
+        """Only the snapshot's own `.git` is allowed — a copied one is a leak."""
+        from scripts.export_public import verify_snapshot
+
+        dest = tmp_path / "snap"
+        _write(dest / "desk/code/.git/config", "[core]\n")
+
+        with pytest.raises(ExportError, match="blocked directory"):
+            verify_snapshot(dest)
+
+    def test_an_unchanged_tree_makes_no_commit(self, tmp_path: Path) -> None:
+        from scripts.export_public import commit_snapshot
+
+        _repo, dest = self._published(tmp_path)
+
+        build_snapshot(_repo, dest, keep_git=True)
+        assert commit_snapshot(dest, "no-op") is False
+        assert self._commits(dest) == 1
+
+    def test_commit_without_a_snapshot_repository_is_refused(self, tmp_path: Path) -> None:
+        repo = _make_repo(tmp_path)
+
+        with pytest.raises(ExportError, match="--init-git"):
+            build_snapshot(repo, tmp_path / "fresh", keep_git=True)

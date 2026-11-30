@@ -219,18 +219,26 @@ def list_candidate_files(repo_root: Path) -> list[str]:
     return sorted({_norm(entry) for entry in entries if entry})
 
 
-def _purge(dest: Path) -> None:
+def _purge(dest: Path, *, keep_git: bool = False) -> None:
     """Empty `dest` so a rebuild starts clean.
 
     A previous snapshot contains a `.git` directory, and git marks its objects read-only;
     `rmtree` then fails with PermissionError on Windows. Clear the bit first — otherwise
     the second publication of a repository is impossible without manual cleanup.
+
+    `keep_git` keeps the repository itself (history, remote, branch) and empties everything
+    else, which is what a *release* does: build the new tree, commit it on top of the old
+    one, so the public repository accumulates history instead of being rewritten.
     """
     for path in dest.rglob("*"):
+        if keep_git and (".git" in path.relative_to(dest).parts):
+            continue
         if path.is_file():
             with contextlib.suppress(OSError):
                 path.chmod(stat.S_IWRITE | stat.S_IREAD)
     for entry in dest.iterdir():
+        if keep_git and entry.name == ".git":
+            continue
         if entry.is_dir() and not entry.is_symlink():
             shutil.rmtree(entry)
         else:
@@ -243,11 +251,17 @@ def build_snapshot(
     excludes: tuple[str, ...] = (),
     force: bool = False,
     exclude_from: Path | None = None,
+    keep_git: bool = False,
 ) -> Snapshot:
     repo_root = repo_root.resolve()
     dest = dest.resolve()
     if not (repo_root / ".git").exists():
         raise ExportError(f"{repo_root} is not a git repository")
+    if keep_git and not (dest / ".git").exists():
+        raise ExportError(
+            f"--commit needs an existing snapshot repository at {dest}; "
+            "use --init-git for the first publication"
+        )
 
     # Never let a typo turn the exporter into a deleter (audit H8): `--dest .`
     # would rmtree the working tree, `--dest ..` the parent directory.
@@ -262,7 +276,9 @@ def build_snapshot(
             f"repository at {repo_root}; pick an empty directory outside it"
         )
 
-    if dest.exists() and any(dest.iterdir()):
+    if keep_git:
+        _purge(dest, keep_git=True)
+    elif dest.exists() and any(dest.iterdir()):
         if not force:
             raise ExportError(f"destination {dest} exists and is not empty (use --force)")
         _purge(dest)
@@ -405,6 +421,8 @@ def verify_snapshot(dest: Path) -> dict[str, int]:
     stats = {"files": 0, "text": 0, "links": 0}
     for path in dest.rglob("*"):
         rel = path.relative_to(dest).as_posix()
+        if rel == ".git" or rel.startswith(".git/"):
+            continue  # the snapshot's own repository (created by --init-git/--commit)
         parts = set(rel.split("/"))
         if parts & set(BLOCKED_DIR_PARTS):
             problems.append(f"blocked directory in snapshot: {rel}")
@@ -466,6 +484,29 @@ def init_repository(dest: Path, message: str) -> None:
     _git(dest, "init", "-b", "main")
     _git(dest, "add", "-A")
     _git(dest, "commit", "-m", message)
+
+
+def commit_snapshot(dest: Path, message: str) -> bool:
+    """Commit the rebuilt tree on top of the existing history. False when nothing changed.
+
+    This is what a release does: the public repository keeps its history (and its remote,
+    its forks and any open PR), instead of being rewritten by a force-push every time.
+    """
+    _git(dest, "add", "-A")
+    staged = subprocess.run(  # noqa: S603 — fixed argv, no shell
+        ["git", "-C", str(dest), "diff", "--cached", "--quiet"],
+        capture_output=True,
+        check=False,
+    )
+    if staged.returncode == 0:
+        return False
+    _git(dest, "commit", "-m", message)
+    return True
+
+
+def push_snapshot(dest: Path) -> None:
+    """Push the current branch to its upstream (fails loudly if there is none)."""
+    _git(dest, "push")
 
 
 def format_snapshot(dest: Path, *, python_exe: str | None = None) -> str:
@@ -534,9 +575,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--manifest", type=Path, default=None, help="write a full file list here")
     parser.add_argument("--init-git", action="store_true", help="git init + one initial commit")
     parser.add_argument(
+        "--commit",
+        action="store_true",
+        help="commit the rebuilt tree on top of an existing snapshot repository (a release)",
+    )
+    parser.add_argument(
+        "--push",
+        action="store_true",
+        help="push the snapshot to its upstream after committing (needs a configured remote)",
+    )
+    parser.add_argument(
         "--commit-message",
-        default="Desk 0.1.0 — initial public release",
-        help="message for --init-git",
+        default="Publish snapshot",
+        help="commit message for --init-git / --commit",
     )
     parser.add_argument("--force", action="store_true", help="clear a non-empty destination first")
     parser.add_argument(
@@ -574,7 +625,12 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("--dest is required unless --dry-run is given")
 
         snapshot = build_snapshot(
-            args.repo_root, args.dest, tuple(args.exclude), args.force, args.exclude_from
+            args.repo_root,
+            args.dest,
+            tuple(args.exclude),
+            args.force,
+            args.exclude_from,
+            keep_git=args.commit,
         )
         if args.manifest:
             write_manifest(snapshot, args.manifest)
@@ -597,6 +653,14 @@ def main(argv: list[str] | None = None) -> int:
         if args.init_git:
             init_repository(snapshot.dest, args.commit_message)
             print("initialised git repository with one commit on 'main'")
+        if args.commit:
+            if commit_snapshot(snapshot.dest, args.commit_message):
+                print(f"committed: {args.commit_message.splitlines()[0]}")
+            else:
+                print("nothing changed - no commit made")
+        if args.push:
+            push_snapshot(snapshot.dest)
+            print("pushed to upstream")
         return 0
     except ExportError as exc:
         print(f"error: {exc}")
