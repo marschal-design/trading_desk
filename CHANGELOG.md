@@ -132,6 +132,11 @@ Versioning: [Semantic Versioning](https://semver.org/); the project is pre-1.0.
 - **Personal export choices moved out of the code**: `.public-excludes` (gitignored) holds
   the prefixes that are yours — private strategy folders, scratch paths — so they never
   become project policy. `--exclude-from` / `--exclude` override it per run.
+- **Publishing a release keeps history**: `--commit` rebuilds the tree on top of the
+  published repository (`.git` preserved, stale files removed, no commit when nothing
+  changed) and `--push` sends it; `--init-git` is now only for the first publication. The
+  verifier ignores the snapshot's own `.git`, and a commit falls back to a neutral identity
+  when the machine has none configured — a fresh CI runner otherwise cannot even commit.
 - `documentation/PUBLISHING.md`: the snapshot workflow, the release checklist and the
   signing posture in one place.
 
