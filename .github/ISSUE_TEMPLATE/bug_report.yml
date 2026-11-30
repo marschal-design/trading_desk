@@ -1,0 +1,65 @@
+name: Bug report
+description: Something is broken or behaves in a way you did not expect.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. **Do not paste credentials, account numbers,
+        server names, or unredacted logs.** Security issues go to SECURITY.md.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start the operator brain ...
+        2. Open Strategy Manager ...
+        3. Click ...
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit / version
+      description: Output of `git rev-parse --short HEAD`, or the release tag.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Bus / command contract
+        - Strategy Manager / cockpit
+        - Wizard / setup
+        - Risk / compliance gate
+        - Execution (paper/demo/live)
+        - Analytics / news / calendar
+        - Documentation
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log lines (redacted)
+      description: |
+        Brain log: `desk/state/logs/brain_*.log`; setup log: `desk/state/logs/setup.log`.
+        Remove account numbers, server names and tokens before pasting.
+      render: text
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I removed credentials, account numbers and personal data from this report.
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md).
+          required: true

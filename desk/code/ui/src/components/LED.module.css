@@ -1,0 +1,35 @@
+.led {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 4px currentColor;
+  display: inline-block;
+}
+
+.online .dot {
+  background: var(--ok);
+  color: var(--ok);
+}
+.offline .dot {
+  background: var(--danger);
+  color: var(--danger);
+}
+.warn .dot {
+  background: var(--warn);
+  color: var(--warn);
+}
+.unknown .dot {
+  background: var(--text-muted);
+  color: var(--text-muted);
+}
+
+.label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}

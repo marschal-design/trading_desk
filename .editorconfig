@@ -1,0 +1,27 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{json,yml,yaml,js,ts,tsx,css,md}]
+indent_size = 2
+
+[*.py]
+max_line_length = 100
+
+[*.ps1]
+end_of_line = crlf
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{png,jpg,jpeg,gif,ico,zip,db,exe,dll}]
+insert_final_newline = false

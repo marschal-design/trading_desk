@@ -1,0 +1,10 @@
+{
+  "executionEnvironments": [
+    {
+      "root": "desk",
+      "extraPaths": ["desk/code", "desk"],
+      "pythonVersion": "3.12",
+      "typeCheckingMode": "basic"
+    }
+  ]
+}

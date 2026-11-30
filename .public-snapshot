@@ -1,0 +1,3 @@
+This tree is a published snapshot built by desk/code/scripts/export_public.py.
+It is ruff-format clean, and CI enforces that here. Do not copy this marker
+back into a working repository.

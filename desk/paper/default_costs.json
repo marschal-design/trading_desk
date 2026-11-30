@@ -1,0 +1,57 @@
+{
+  "_meta": {
+    "description": "Per-instrument cost defaults for paper-trader. IC Markets Raw Spread baseline (Phase 4 step 6). Per-broker overrides deferred — see SUGGESTIONS.md.",
+    "source": "IC Markets Raw Spread + typical FX/crypto cost references",
+    "last_updated": "2026-05-11"
+  },
+  "AUDUSD": {
+    "spread_pips": 0.3,
+    "slippage_pips": 0.5,
+    "commission_per_lot_usd": 7.0,
+    "pip_size": 0.0001,
+    "pip_value_per_lot_usd": 10.0,
+    "swap_long_per_lot_per_day_usd": -2.50,
+    "swap_short_per_lot_per_day_usd": 0.50,
+    "wednesday_triple_swap": true
+  },
+  "EURUSD": {
+    "spread_pips": 0.2,
+    "slippage_pips": 0.5,
+    "commission_per_lot_usd": 7.0,
+    "pip_size": 0.0001,
+    "pip_value_per_lot_usd": 10.0,
+    "swap_long_per_lot_per_day_usd": -3.50,
+    "swap_short_per_lot_per_day_usd": 1.00,
+    "wednesday_triple_swap": true
+  },
+  "GBPUSD": {
+    "spread_pips": 0.3,
+    "slippage_pips": 0.5,
+    "commission_per_lot_usd": 7.0,
+    "pip_size": 0.0001,
+    "pip_value_per_lot_usd": 10.0,
+    "swap_long_per_lot_per_day_usd": -2.00,
+    "swap_short_per_lot_per_day_usd": -0.50,
+    "wednesday_triple_swap": true
+  },
+  "XAUUSD": {
+    "spread_pips": 2.0,
+    "slippage_pips": 1.0,
+    "commission_per_lot_usd": 7.0,
+    "pip_size": 0.01,
+    "pip_value_per_lot_usd": 1.0,
+    "swap_long_per_lot_per_day_usd": -8.00,
+    "swap_short_per_lot_per_day_usd": 2.50,
+    "wednesday_triple_swap": true
+  },
+  "BTCUSD": {
+    "spread_pips": 5.0,
+    "slippage_pips": 2.0,
+    "commission_per_lot_usd": 0.0,
+    "pip_size": 1.0,
+    "pip_value_per_lot_usd": 1.0,
+    "swap_long_per_lot_per_day_usd": 0.0,
+    "swap_short_per_lot_per_day_usd": 0.0,
+    "wednesday_triple_swap": false
+  }
+}

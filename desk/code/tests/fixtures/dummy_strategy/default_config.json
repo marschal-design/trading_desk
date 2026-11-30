@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+
+  "bucket_a_locked": {
+    "_comment": "Signal logic + risk model — hard-coded in strategy.py.",
+    "signal_every_n_candles": 5,
+    "exit_after_n_candles": 3,
+    "stop_pips": 20,
+    "target_pips": 40
+  },
+
+  "bucket_b_overrideable": {
+    "_comment": "Per-instance overrides allowed via instance_overrides table.",
+    "risk_per_trade_pct": 0.5,
+    "max_trades_per_day": 10
+  },
+
+  "claude_consults": {
+    "pre_trade": {"enabled": false},
+    "active_trade": {"enabled": false}
+  }
+}

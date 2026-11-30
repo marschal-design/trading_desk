@@ -1,0 +1,38 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 560px;
+  padding: var(--space-4);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius);
+}
+
+.warning {
+  color: var(--text-primary);
+  font-size: var(--text-base);
+}
+
+.warning code {
+  padding: 1px 5px;
+  background: var(--bg-inset);
+  border-radius: 4px;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.row input {
+  max-width: 160px;
+}
+
+.error {
+  color: var(--danger);
+  font-size: var(--text-sm);
+}

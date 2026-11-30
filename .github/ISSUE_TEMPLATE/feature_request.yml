@@ -1,0 +1,46 @@
+name: Feature or hardening proposal
+description: Propose a change. Please discuss before building.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Desk is in a hardening phase: bug fixes, reliability and usability come
+        before new platform features. Proposals are welcome — a short discussion
+        first saves everyone time.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the situation, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Bug-hardening / reliability
+        - UX / cockpit
+        - Setup / onboarding
+        - Documentation
+        - New platform feature (needs doctrine discussion)
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: doctrine
+    attributes:
+      label: Doctrine check
+      options:
+        - label: This keeps sizing/risk decisions in the backend (the UI never places or sizes trades).
+          required: true

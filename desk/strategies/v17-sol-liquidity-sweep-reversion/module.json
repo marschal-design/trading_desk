@@ -1,0 +1,33 @@
+{
+  "name": "v17-sol-liquidity-sweep-reversion",
+  "magic_base": 17001,
+  "template_version": "1.1.0",
+  "interface_version": 2,
+  "description": "V17 SOL Liquidity Sweep Reversion (M5 primary). Multi-TF state machine: 1H sweep + close-back-inside → 1H FVG → 5M BOS confirmation → MARKET entry with partial TP1 + BE move. V17 ship config (htf_bias_mode=allow_flat + loss_cap_r=-1.5 + skip_hours_utc=[6,12,23]) delivers +39.7R / 5y on SOL (OOS +0.88 avg-R, WR 74.5%, Sharpe 9.22, DD 3.7R). Those are research-baseline numbers with a known lookahead bias — read docs/BACKTEST_RESULTS.md for the realistic figures before drawing conclusions.",
+  "instruments": ["SOLUSD"],
+  "timeframes": ["M5", "H1", "H4"],
+  "asset_class": "crypto",
+  "strategy_type": "liquidity_sweep_reversion",
+  "deployment_mode": "single_instrument",
+  "validation": {
+    "method": "walk_forward_v2_5y",
+    "folds_passed": "5y SOL 2021-02 → 2026-03 (Binance M1 source, M5/H1/H4 resampled)",
+    "research_path": "docs/BACKTEST_RESULTS.md",
+    "baseline_total_r": 39.7,
+    "baseline_n_trades": 55,
+    "baseline_win_rate_pct": 74.5,
+    "baseline_avg_r": 0.723,
+    "baseline_oos_avg_r": 0.883,
+    "baseline_max_dd_r": 3.7,
+    "baseline_sharpe": 9.22,
+    "baseline_per_year_r": 7.9,
+    "ship_date": "2026-05-18"
+  },
+  "shared_library_deps": [
+    {"module": "atr_helper",          "min_version": "1.0.0"},
+    {"module": "partial_exit_helper", "min_version": "1.0.0"},
+    {"module": "risk_calculator",     "min_version": "1.0.0"}
+  ],
+  "supported_account_types": ["demo", "paper"],
+  "min_account_balance_usd": 1000
+}

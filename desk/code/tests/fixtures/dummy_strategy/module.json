@@ -1,0 +1,20 @@
+{
+  "name": "dummy",
+  "magic_base": 9999,
+  "template_version": "0.2.0",
+  "interface_version": 2,
+  "description": "Test fixture — fires a long signal every N candles for harness validation. Updated to interface v2 (Phase 6d.3): place_order returns PendingFill; ticket comes via on_position_update(FillEvent).",
+  "instruments": ["AUDUSD"],
+  "timeframes": ["M1"],
+  "asset_class": "fx",
+  "strategy_type": "test_fixture",
+  "deployment_mode": "single_instrument",
+  "validation": {
+    "method": "none",
+    "folds_passed": "test fixture",
+    "research_path": "n/a"
+  },
+  "shared_library_deps": [],
+  "supported_account_types": ["paper"],
+  "min_account_balance_usd": 0
+}

@@ -1,0 +1,109 @@
+[project]
+name = "desk-platform"
+version = "0.1.0.dev0"
+description = "Multi-account trading platform for mechanical strategy execution"
+authors = [
+  { name = "Marschal Design" }
+]
+readme = "README.md"
+license = { text = "PolyForm Perimeter 1.0.1 (source-available; see LICENSE at the repository root)" }
+requires-python = ">=3.12,<3.13"
+
+dependencies = [
+  # Trading
+  "MetaTrader5>=5.0.45,<6.0",
+
+  # Claude
+  "claude-agent-sdk>=0.1,<1.0",
+
+  # Data + validation
+  "pandas>=2.2,<3.0",
+  "pydantic>=2.6,<3.0",
+  "pydantic-settings>=2.2,<3.0",
+
+  # Storage
+  "sqlalchemy>=2.0,<3.0",
+  "alembic>=1.13,<2.0",
+
+  # Async + IPC
+  "websockets>=12.0,<14.0",
+  "aiohttp>=3.9,<4.0",
+  "httpx>=0.27,<1.0",
+
+  # Logging
+  "structlog>=24.1,<25.0",
+
+  # Time
+  "tzdata>=2024.1",
+  "python-dateutil>=2.9,<3.0",
+
+  # File watching (config drift detection)
+  "watchdog>=4.0,<5.0",
+
+  # Windows-specific
+  "pywin32>=306; sys_platform == 'win32'",
+  # MT5 AutoTrading auto-enable via UI-automation (Ctrl+E) — MUSTDO #8
+  "pywinauto>=0.6,<0.7; sys_platform == 'win32'",
+
+  # Process management (terminal-manager)
+  "psutil>=5.9,<7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.1,<9.0",
+  "pytest-asyncio>=0.23,<1.0",
+  "pytest-mock>=3.12,<4.0",
+  "pytest-cov>=4.1,<5.0",
+  "freezegun>=1.4,<2.0",
+  "ruff>=0.3,<1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["modules*", "winglets*", "bus*", "errors*", "config*", "db*", "audit*", "security*"]
+exclude = ["tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Phase 7+ shared library: `desk/strategies/` is on path so `strategies._shared` resolves.
+# `..` is `desk/` relative to `desk/code/`, making `desk/strategies/` importable as `strategies`.
+pythonpath = [".", ".."]
+asyncio_mode = "auto"
+addopts = [
+  "-ra",
+  "--strict-markers",
+  "--strict-config",
+]
+markers = [
+  "integration: integration tests (use real services where needed)",
+  "e2e: end-to-end tests that boot the platform as a real process (slow)",
+  "local_only: tests that require local-only resources (real MT5, real Claude CLI)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes
+  "I",   # isort
+  "B",   # bugbear
+  "UP",  # pyupgrade
+  "SIM", # simplify
+]
+ignore = [
+  "E501",  # line length handled by formatter
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"

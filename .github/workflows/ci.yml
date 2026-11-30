@@ -1,0 +1,89 @@
+﻿name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python (tests + lint)
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        working-directory: desk/code
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: desk/code/uv.lock
+
+      - name: Sync dependencies (locked)
+        run: uv sync --frozen --extra dev
+
+      - name: Lint (ruff)
+        run: uv run ruff check .
+
+      - name: Format (ruff)
+        # The published snapshot is ruff-format clean and gates it here (the
+        # exporter writes `.public-snapshot`). The private working tree predates the
+        # formatter, so this step only runs where it can pass.
+        if: hashFiles('.public-snapshot') != ''
+        run: uv run ruff format --check .
+
+      - name: Run pytest (unit + integration_ci)
+        # Excludes tests marked local_only (real MT5, real Claude CLI).
+        run: uv run pytest -m "not local_only" -ra
+        env:
+          # Ensure CI never accidentally hits a real Claude/API/broker endpoint
+          INTEGRATION_TEST_REAL_CLI: ""
+          INTEGRATION_TEST_REAL_API: ""
+          INTEGRATION_TEST_REAL_FTMO: ""
+
+  ui:
+    name: UI (types + tests + build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: desk/code/ui
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: desk/code/ui/package-lock.json
+
+      - name: Install dependencies
+        # The CI job only needs types/tests/build, not the Electron binary.
+        run: npm ci
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+
+      - name: Renderer types
+        run: npm run lint
+
+      - name: Electron types
+        run: npx tsc -p tsconfig.electron.json --noEmit
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build:bundle

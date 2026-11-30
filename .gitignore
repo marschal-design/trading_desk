@@ -1,0 +1,137 @@
+# =============================================================================
+# Desk Platform — .gitignore
+# =============================================================================
+# Doctrine v1 baseline 2026-05-07. Update via PR review when adding categories.
+
+# -----------------------------------------------------------------------------
+# Secrets — NEVER commit
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.db
+credentials.db-shm
+credentials.db-wal
+
+# -----------------------------------------------------------------------------
+# Runtime state — never tracked, regenerable
+# -----------------------------------------------------------------------------
+desk/state/
+desk/instances/*/state.json
+desk/instances/*/state.prev.json
+desk/instances/*/crisis.lock
+desk/state/config_history/
+desk/postmortems/PM-*.md
+!desk/postmortems/INDEX.md
+
+# -----------------------------------------------------------------------------
+# Databases — runtime, large, regenerable
+# -----------------------------------------------------------------------------
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+desk/code/data/
+
+# -----------------------------------------------------------------------------
+# Logs
+# -----------------------------------------------------------------------------
+*.log
+logs/
+desk/logs/
+
+# -----------------------------------------------------------------------------
+# Research data — large binary/CSV files (652 MB+ in _data/)
+# -----------------------------------------------------------------------------
+research/_data/
+research/**/results/
+research/**/results_v2/
+research/**/results_v3/
+*.csv
+*.parquet
+*.pkl
+*.h5
+# Allow small reference CSVs explicitly via !path/to/file.csv if needed
+
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# -----------------------------------------------------------------------------
+# Vendored toolchains — local copies of Node/uv etc. downloaded by the setup wizard
+# -----------------------------------------------------------------------------
+vendors/
+
+# -----------------------------------------------------------------------------
+# Node / Electron (later)
+# -----------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.electron/
+out/
+
+# -----------------------------------------------------------------------------
+# IDE / Editor
+# -----------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# -----------------------------------------------------------------------------
+# OS / temp
+# -----------------------------------------------------------------------------
+*.tmp
+*.bak
+*.cache
+
+# -----------------------------------------------------------------------------
+# Backups
+# -----------------------------------------------------------------------------
+*.zip
+backups/
+.venv/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# -----------------------------------------------------------------------------
+# Assistant tool caches (transient model output, never source)
+# -----------------------------------------------------------------------------
+.claude_cache/
+.claude/settings.local.json
+
+# -----------------------------------------------------------------------------
+# Local choices for the public export (personal paths, scratch folders)
+# -----------------------------------------------------------------------------
+.public-excludes

@@ -1,0 +1,35 @@
+{
+  "name": "v2-btc-simpel",
+  "magic_base": 18001,
+  "template_version": "1.0.0",
+  "interface_version": 2,
+  "description": "V2 BTC Simpel — BOS + Fib retrace + Order Block mother strategy (M15 primary, D1 day classifier, optional H1 confluence). ONE template, N instances (Model B): V10/V10c5/V11/V12/V13/V15/VHTF are config overrides (entry_fib / ob_mode / atr_pct_min / fib0_confirm_candles / htf). default_config = V10 anchor. Entry-exact reconciled against the research ground truth (47/47 trades, 0 direction mismatch); see docs/BACKTEST_RESULTS.md.",
+  "instruments": ["BTCUSD"],
+  "timeframes": ["M15", "H1", "D1"],
+  "asset_class": "crypto",
+  "strategy_type": "bos_fib_ob_reversion",
+  "deployment_mode": "single_instrument",
+  "validation": {
+    "method": "walk_forward_24mo",
+    "folds_passed": "24.3mo BTC 2024-04 -> 2026-04 (Binance M1 source, M15/D1 resampled)",
+    "research_path": "docs/BACKTEST_RESULTS.md",
+    "baseline_total_r": 23.27,
+    "baseline_n_trades": 47,
+    "baseline_win_rate_pct": 48.9,
+    "baseline_per_mo_pct": 0.96,
+    "baseline_variant": "V10",
+    "ship_date": "2026-05-29"
+  },
+  "shared_library_deps": [],
+  "supported_account_types": ["demo", "paper"],
+  "min_account_balance_usd": 1000,
+  "variants": {
+    "V10 (anchor, fib 0.71)": {},
+    "V10c5 (fib0 confirm 5)": {"fib0_confirm_candles": 5},
+    "V11 (entry_fib 0.60)": {"entry_fib": 0.60},
+    "V12 (atr filter 0.005)": {"atr_pct_min": 0.005},
+    "V13 (deep retrace 0.85)": {"entry_fib": 0.85},
+    "V15 (bos_only widerSL + atr)": {"ob_mode": "bos_only_wider_sl", "wider_sl_pct": 0.003, "atr_pct_min": 0.005},
+    "VHTF (1H confluence)": {"htf": true}
+  }
+}
