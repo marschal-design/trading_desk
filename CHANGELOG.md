@@ -6,6 +6,21 @@ Versioning: [Semantic Versioning](https://semver.org/); the project is pre-1.0.
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-12-04
+
+### Security
+
+- Cleared every Dependabot advisory that had a patched release: `certifi` (critical),
+  `cross-spawn` and `tinypool` (critical), `ws`, `source-map-js`, `tar`, `glob`,
+  `minimatch`, `opentelemetry-api` and `pytest` (medium). The cockpit toolchain moved to
+  Electron 45, Vite 8, Vitest 5, React Router 7 and TypeScript 5.9; the node floor is
+  now `>=22.12.0` because Vitest 5 requires it.
+- Three advisories stay open inside `electron-builder@26.18.0`'s own pins (`tar`,
+  `minimatch`, `@electron/universal`). There is no released version that carries the
+  fixes, forcing the majors would break the installer build, and the package is a
+  devDependency that never reaches a user's machine. Documented in PUBLISHING.md;
+  Dependabot will flag the moment electron-builder 27 ships.
+
 ### Added
 
 - **Canonical bus command/reply contract** (`bus/rpc.py`): every command replies on

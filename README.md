@@ -4,7 +4,7 @@
 
 Desk runs a risk-gated execution brain on your own machine, exposes it through a
 local WebSocket bus, and gives you a desktop cockpit (Electron) to observe and
-operate it. It is built for *discipline*: the platform decides, not the strategy, 
+operate it. It is built for *discipline*: the platform decides, not the strategy,
 whether an order may be placed.
 
 > **Status: research / demo only.** The platform is built and heavily tested

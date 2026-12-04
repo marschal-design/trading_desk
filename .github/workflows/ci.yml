@@ -1,4 +1,4 @@
-﻿name: CI
+name: CI
 
 on:
   push:
@@ -36,10 +36,9 @@ jobs:
         run: uv run ruff check .
 
       - name: Format (ruff)
-        # The published snapshot is ruff-format clean and gates it here (the
-        # exporter writes `.public-snapshot`). The private working tree predates the
-        # formatter, so this step only runs where it can pass.
-        if: hashFiles('.public-snapshot') != ''
+        # Gated everywhere, not just in the published snapshot: a check that only
+        # runs where it already passes is not a gate. The tree is format-clean as of
+        # 2026-12; run `uv run ruff format .` before committing.
         run: uv run ruff format --check .
 
       - name: Run pytest (unit + integration_ci)

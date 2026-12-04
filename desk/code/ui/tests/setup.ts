@@ -1,4 +1,4 @@
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 
 // jsdom under Node 26 leaves localStorage undefined: Node ships its own
 // experimental localStorage that stays disabled without --localstorage-file, and

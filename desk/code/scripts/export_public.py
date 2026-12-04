@@ -528,12 +528,11 @@ def push_snapshot(dest: Path) -> None:
 
 
 def format_snapshot(dest: Path, *, python_exe: str | None = None) -> str:
-    """Run `ruff format` over the snapshot and verify it, so the first public commit
-    is formatted as published.
+    """Run `ruff format` over the snapshot and verify it, so the published commit is
+    formatted even if a file slipped past the source tree's own gate.
 
-    The private working tree predates the formatter (its history contains files that
-    were never re-formatted), so doing this at export time keeps the two trees from
-    drifting in whitespace while leaving the author's review diff untouched.
+    Both trees are `ruff format --check` clean in CI now, so this is a belt-and-braces
+    pass rather than the thing that keeps them from drifting in whitespace.
     Returns a one-line summary; raises ExportError when ruff is unavailable or the
     result does not verify.
     """

@@ -1,6 +1,11 @@
-import { defineConfig } from "vite";
+import { fileURLToPath } from "node:url";
+
 import react from "@vitejs/plugin-react";
-import { resolve } from "path";
+// `vitest/config` rather than `vite`: it types the `test` block below, which the
+// plain Vite config would silently accept as an unknown key.
+import { defineConfig } from "vitest/config";
+
+const srcDir = fileURLToPath(new URL("./src", import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
@@ -12,7 +17,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@": resolve(__dirname, "src"),
+      "@": srcDir,
     },
   },
   server: {
